@@ -1,3 +1,4 @@
+import { scheduleWebExport } from '@/lib/web-export/push';
 import { canImportScheduleDate, getScheduleImportStartDate } from '@/lib/schedule-import-policy';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -509,6 +510,8 @@ export async function POST(request: NextRequest) {
       message: buildImportMessage(stats, parseResult.totalFlights),
     };
 
+    // izmijenjen raspored → web stranica (S05-T05 web projekta), za 30 s
+    scheduleWebExport();
     return NextResponse.json(importResult);
   } catch (error) {
     console.error('Schedule changes import error:', error);

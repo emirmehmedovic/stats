@@ -1,3 +1,4 @@
+import { scheduleWebExport } from '@/lib/web-export/push';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { parseScheduleExcelFile } from '@/lib/parsers/schedule-excel';
@@ -279,6 +280,8 @@ export async function POST(request: NextRequest) {
       result.message += `. ${result.skippedRows} redova preskočeno zbog grešaka.`;
     }
 
+    // izmijenjen raspored → web stranica (S05-T05 web projekta), za 30 s
+    scheduleWebExport();
     return NextResponse.json(result);
   } catch (error) {
     console.error('Schedule import error:', error);
